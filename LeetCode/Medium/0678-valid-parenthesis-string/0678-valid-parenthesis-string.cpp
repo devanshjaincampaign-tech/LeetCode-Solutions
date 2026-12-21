@@ -1,33 +1,34 @@
 class Solution {
 public:
     bool checkValidString(string s) {
-        stack<int> leftStack;
-        stack<int> starStack;
+        stack<int>lstack;
+        stack<int>sstack;
 
-        for (int i = 0; i < s.size(); i++) {
-            if (s[i] == '(') {
-                leftStack.push(i);
-            } else if (s[i] == '*') {
-                starStack.push(i);
-            } else {
-                if (!leftStack.empty()) {
-                    leftStack.pop();
-                } else if (!starStack.empty()) {
-                    starStack.pop();
-                } else {
+        for(int i=0;i<s.size();i++){
+            if(s[i]=='('){
+                lstack.push(i);
+            }
+            else if(s[i]=='*'){
+                sstack.push(i);
+            }
+            else{
+                if(!lstack.empty()){
+                    lstack.pop();
+                }else if(!sstack.empty()){
+                    sstack.pop();
+                }else{
                     return false;
                 }
             }
         }
-
-        while (!leftStack.empty() && !starStack.empty()) {
-            if (leftStack.top() > starStack.top()) {
+        while(!lstack.empty() && !sstack.empty()){
+            if(lstack.top() > sstack.top()){
                 return false;
             }
-            leftStack.pop();
-            starStack.pop();
+            lstack.pop();
+            sstack.pop();
         }
 
-        return leftStack.empty();
+        return lstack.empty();
     }
 };
