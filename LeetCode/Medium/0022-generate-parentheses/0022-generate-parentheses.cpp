@@ -1,33 +1,30 @@
-
 class Solution {
+public:
+    vector<string> generateParenthesis(int n) {
+        vector<string> result;
+        string current;
+        current.reserve(2 * n);
+        backtrack(n, 0, 0, current, result);
+        return result;
+    }
+
 private:
-    void backtrack(vector<string>& result, string& current, int open_count, int close_count, int n) {
-        // Base case: a valid combination of length 2*n is formed
-        if (current.length() == 2 * n) {
+    void backtrack(int n, int open, int close, string& current, vector<string>& result) {
+        if (static_cast<int>(current.size()) == 2 * n) {
             result.push_back(current);
             return;
         }
 
-        // Add an opening parenthesis if we haven't hit the limit
-        if (open_count < n) {
+        if (open < n) {
             current.push_back('(');
-            backtrack(result, current, open_count + 1, close_count, n);
-            current.pop_back(); // Backtrack
+            backtrack(n, open + 1, close, current, result);
+            current.pop_back();
         }
 
-        // Add a closing parenthesis if it won't create an invalid state
-        if (close_count < open_count) {
+        if (close < open) {
             current.push_back(')');
-            backtrack(result, current, open_count, close_count + 1, n);
-            current.pop_back(); // Backtrack
+            backtrack(n, open, close + 1, current, result);
+            current.pop_back();
         }
-    }
-
-public:
-    vector<string> generateParenthesis(int n) {
-        vector<string> result;
-        string current = "";
-        backtrack(result, current, 0, 0, n);
-        return result;
     }
 };
