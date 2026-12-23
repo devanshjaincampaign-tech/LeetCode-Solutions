@@ -1,0 +1,42 @@
+class Solution {
+public:
+    long long appealSum(string s) {
+        /*class Solution {
+        public:
+            long long appealSum(string s) {
+                int n=s.size();
+                long long appeal=0;
+
+                for(int i=0;i<n;i++){
+                    vector<int>freq(26,0);
+                    ++freq[s[i]-'a'];
+                    for(int j=i;j<n;j++){
+                        ++freq[s[j]-'a'];
+                        int count=0;
+                        for(int i:freq){
+                            if(i!=0){
+                                count++;
+                            }
+                        }
+                        appeal+=count;
+                    }
+                
+
+                    
+                }
+                return appeal;
+            }
+        };*/
+    int n = s.size();
+        vector<int> last(26, -1);
+        long long ans = 0;
+
+        for (int i = 0; i < n; i++) {
+            int c = s[i] - 'a';
+            ans += 1LL * (i - last[c]) * (n - i);
+            last[c] = i;
+        }
+        return ans;
+
+    }
+};
