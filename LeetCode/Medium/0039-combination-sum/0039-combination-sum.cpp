@@ -1,37 +1,27 @@
 class Solution {
 private:
-    void findCombinations(int start_idx, int target, vector<int>& candidates, 
-                          vector<int>& current_combo, vector<vector<int>>& result) {
-        // Base Case 1: Target reached
-        if (target == 0) {
-            result.push_back(current_combo);
+    void backtrack(int ind, int target, vector<int>&candidates, vector<int>&curr, vector<vector<int>>&finalans){
+        if(target==0){
+            finalans.push_back(curr);
             return;
         }
 
-        // Base Case 2: Target exceeded
-        if (target < 0) {
-            return;
-        }
+        if(ind==candidates.size())return;
 
-        // Explore choices
-        for (int i = start_idx; i < candidates.size(); ++i) {
-            // Include candidates[i]
-            current_combo.push_back(candidates[i]);
-
-            // Recurse: pass 'i' as start_idx because the same element can be chosen unlimited times
-            findCombinations(i, target - candidates[i], candidates, current_combo, result);
-
-            // Backtrack: remove last added element
-            current_combo.pop_back();
-        }
+        if(candidates[ind]<=target){
+            curr.push_back(candidates[ind]);
+            backtrack(ind,target-candidates[ind],candidates,curr,finalans);
+            curr.pop_back();
+        }else{}
+        
+        backtrack(ind+1,target,candidates,curr,finalans);
     }
-
 public:
     vector<vector<int>> combinationSum(vector<int>& candidates, int target) {
-        vector<vector<int>> result;
-        vector<int> current_combo;
-        
-        findCombinations(0, target, candidates, current_combo, result);
-        return result;
+        vector<int>curr;
+        vector<vector<int>>finalans;
+
+        backtrack(0,target,candidates,curr,finalans);
+        return finalans;
     }
 };
